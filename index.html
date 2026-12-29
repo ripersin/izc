@@ -17,7 +17,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-:root{--bg:#16181a;--cell:#24272a;--cell2:#2b2f32;--ink:#f3f1ea;--soft:#cfd2d2;--mute:#a3a8aa;--amber:#ffb627;--line:#373b3e;--dark:#16181a}
+:root{--bg:#16181a;--cell:#24272a;--cell2:#2b2f32;--ink:#f3f1ea;--soft:#cfd2d2;--mute:#a3a8aa;--amber:#ffc21f;--line:#373b3e;--dark:#16181a}
 body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
@@ -51,8 +51,6 @@ h2{font-size:clamp(30px,4vw,56px);font-weight:700;letter-spacing:-.05em;line-hei
 .head>:first-child{padding-left:22px}.head .pair{row-gap:2px}.head .pair b{grid-column:1/-1;color:var(--ink);font-size:18px;font-weight:700;text-align:center;padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid #596064}.head .pair span{padding-right:18px;text-align:right}.head i{font-style:normal}
 .gt{font-size:16px;color:var(--mute);margin:34px 0 12px;font-weight:600}
 .note{color:var(--mute);font-size:15px;margin-top:22px;max-width:52em}
-.flip{animation:flip .42s both}
-@keyframes flip{0%{transform:none}50%{transform:rotateX(-90deg);filter:brightness(.5)}51%{transform:rotateX(90deg)}100%{transform:none}}
 
 .terms{border-top:1px solid var(--line);padding:110px 0}
 .terms h2+p{color:var(--soft);font-size:18px;margin:18px 0 44px;max-width:38em}
@@ -103,14 +101,66 @@ footer{margin-top:90px;padding-top:20px;border-top:1px solid #16181a55;display:f
 @media(max-width:350px){.row{grid-template-columns:minmax(0,1fr) repeat(3,66px);gap:5px}.v{font-size:21px}.m button{font-size:12px;padding:0 3px}.fam{gap:14px}}
 @media(min-width:701px){h1 br{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* 공항: 밤 활주로 배경, 매달린 출발 안내판, 유도 표지판, 탑승권 */
+.i{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:#0a0f1d}
+.bar{background:#0d0f11}.logo{display:flex;align-items:center;gap:11px}.logo .i{background:var(--amber);color:var(--dark);width:36px;height:36px;padding:6px;border-radius:5px}
+.ctl{display:flex;gap:8px;align-items:center}.ctl .t{height:46px;padding:0 13px;border-radius:6px;color:var(--soft);display:flex;gap:7px;align-items:center;font-size:15px;font-weight:600;transition:background .2s}.ctl .t:hover{background:#2b2f32}
+.t .off,.t[aria-pressed=true] .on{display:block}.t .on,.t[aria-pressed=true] .off{display:none}.t[aria-pressed=true]{color:var(--amber)}
+.case{background:#0b0c0e;border:1px solid #3a4045;border-radius:10px;box-shadow:0 30px 70px #000a,inset 0 1px 0 #ffffff1c}
+.gate{min-height:min(700px,100svh - 150px);padding-bottom:clamp(130px,20vh,210px);display:flex;flex-direction:column}
+.rods{height:clamp(26px,5vh,54px);display:flex;justify-content:space-between;padding:0 13%}.rods i{width:7px;background:linear-gradient(90deg,#1c1f22,#6a7278 45%,#23272a)}
+.sign{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--amber);color:var(--dark);border-radius:9px 9px 0 0;padding:16px 26px}
+.sign h1{font-size:clamp(25px,3.5vw,48px);display:flex;align-items:center;gap:.4em;letter-spacing:-.05em}.sign h1 .i{width:1.15em;height:1.15em}
+.clock{font:600 clamp(26px,3.4vw,46px)/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.live{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:22px 30px;width:100%;padding:26px;text-align:left;border-radius:0 0 9px 9px;transition:background .2s}.live:hover{background:#15181a}
+.live small{display:block;color:var(--mute);font-size:15px;font-weight:600;margin-bottom:8px}
+.fl{display:flex;gap:4px;--w:clamp(30px,4.05vw,56px)}
+.f{width:var(--w);height:calc(var(--w)*1.42);border-radius:4px;display:grid;place-items:center;font:600 calc(var(--w)*1.03)/1 'Barlow Condensed','Pretendard Variable',sans-serif;background:linear-gradient(#30353a 50%,#212528 50%);position:relative;box-shadow:inset 0 1px 0 #ffffff14,0 2px 3px #000;overflow:hidden}
+.f.k{font-size:calc(var(--w)*.76);font-weight:700}.f::after{content:'';position:absolute;inset:calc(50% - 1px) 0 auto;height:1.5px;background:#0b0c0e85}
+.live .y .f{color:var(--amber)}.live .y{align-items:end}.live .y b{font-size:24px;margin-left:8px;color:var(--amber)}
+.live .go{align-self:end;justify-self:end;color:var(--amber);font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;padding-bottom:8px}
+.trio{display:flex;gap:30px;flex-wrap:wrap}
+.board{padding:0 26px 30px;margin-bottom:110px}.board .top{padding:12px 0 18px}.head{background:#0b0c0e}
+.flip{animation:none}
+.terms,.official{border:0;background:#0d0f11e8}.terms h2,.official h2{display:flex;align-items:center;gap:.45em}
+.terms h2 .i,.official h2 .i{background:var(--amber);color:var(--dark);border-radius:8px;padding:.16em;width:1.3em;height:1.3em}
+.cond{gap:24px;align-items:stretch}.cond>div{background:var(--ink);color:var(--dark);border-radius:12px;padding:26px 26px 24px;display:flex;flex-direction:column;--y:148px;-webkit-mask:radial-gradient(circle 11px at 0 var(--y),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--y),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 var(--y),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--y),#0000 98%,#000) right/51% 100% no-repeat}
+.cond h3{color:var(--dark);font-size:17px;font-weight:700}.cond .plan{font-size:29px}.cond .fee{height:58px;color:#4c5154;border-bottom:2px dashed #a9a698;padding:0}
+.cond li{border-color:#d3cfc0}.cond li:last-child{border:0}.cond li span{color:#4c5154}
+.cond .code{margin-top:auto;height:44px;background:repeating-linear-gradient(90deg,#16181a 0 2px,#0000 2px 5px,#16181a 5px 6px,#0000 6px 10px,#16181a 10px 13px,#0000 13px 15px)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;border-bottom:1px solid var(--line)}.links a .i{color:var(--amber);transition:translate .2s}.links a:hover .i{translate:2px -2px}.links h3{color:var(--ink);font-size:20px;font-weight:700}
+.last{position:relative}.last h2{display:flex;gap:.35em;align-items:flex-start}.last h2 .i{background:var(--dark);color:var(--amber);border-radius:12px;width:2.2em;height:2.2em;padding:.4em}
+.consult{padding:0}.consult-head{background:var(--amber);padding:14px 14px 14px 26px;position:sticky;top:0;z-index:1}.consult-head h2{display:flex;align-items:center;gap:10px}
+.consult form,#consultDone{padding:18px 26px 26px}
+@media(max-width:1000px){.live{grid-template-columns:1fr;gap:18px}.live .go{justify-self:start;padding:0}.fl{--w:clamp(20px,5.2vw,50px)}.cond{grid-template-columns:1fr}.cond .code{margin-top:14px}}
+@media(max-width:700px){.ctl{gap:0}.ctl .t{padding:0 12px}.ctl .t span{display:none}.ctl .cta{margin-left:6px;padding:13px 15px}.logo{gap:8px;font-size:18px}.logo .i{width:32px;height:32px}
+.gate{min-height:0;padding-bottom:170px}.sign{padding:13px 14px}.live{padding:18px 14px}.fl{gap:2px;--w:calc((100vw - 32px - 30px - 26px)/14)}.f{border-radius:3px}.live .y{--w:44px}.live .y b{font-size:19px}.trio{gap:16px 22px}.trio .fl:not(.y){--w:24px}.live small{font-size:13px;margin-bottom:5px}
+.board{padding:0 8px 20px;margin-bottom:70px}.board .top{padding:6px 4px 10px}.note{padding:0 4px}.last h2{flex-direction:column}.last h2 .i{width:1.9em;height:1.9em}.consult form,#consultDone{padding:16px 20px 20px}.consult-head{padding-left:20px}}
+@media(min-width:701px) and (max-width:780px){.board{padding-inline:12px}.m button{font-size:15px;padding:0 9px}.row{grid-template-columns:minmax(0,1fr) repeat(3,158px)}}
+@media(max-width:380px){.board{padding-inline:4px}.row{grid-template-columns:minmax(0,1fr) repeat(3,70px);gap:4px}.v{font-size:22px}}
+@media(max-width:350px){.row{grid-template-columns:minmax(0,1fr) repeat(3,58px)}.v{font-size:18.5px}.m button{font-size:11.5px}}
+@media(max-width:360px){.logo{font-size:16px;gap:6px}.ctl .t{padding:0 9px}.ctl .cta{padding:13px 11px;margin-left:3px}.sign h1{font-size:22px}.trio .fl:not(.y){--w:22px}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="logo" href="#">아이즈컴퍼니</a><button type="button" class="cta" data-consult>상담신청</button></div></header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="bar"><div class="wrap"><a class="logo" href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>아이즈컴퍼니</a><div class="ctl"><button type="button" class="t" id="snd" aria-pressed="false" aria-label="효과음"><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm18.5.9L20.1 8.5 18 10.6l-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/></svg><span>소리</span></button><button type="button" class="t" id="mov" aria-pressed="true" aria-label="자동 넘김"><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>자동 넘김</span></button><button type="button" class="cta" data-consult>상담신청</button></div></div></header>
 <main>
-<section class="board wrap" id="price">
+<section class="gate wrap">
+  <div class="rods" aria-hidden="true"><i></i><i></i></div>
+  <div class="case">
+    <div class="sign"><h1><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg><span><span id="day">오늘의</span> 휴대폰 시세</span></h1><time class="clock" id="clock" aria-label="현재 시각"></time></div>
+    <button type="button" class="live" id="live" data-consult>
+      <span><small>기종</small><span class="fl" id="fN"></span></span><span><small>용량</small><span class="fl" id="fG"></span></span>
+      <span class="trio"><span><small>통신사</small><span class="fl" id="fC"></span></span><span><small>가입 유형</small><span class="fl" id="fT"></span></span><span><small>가격</small><span class="fl y" id="fP"></span></span></span><span class="go">이 가격으로 상담신청 <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<section class="board case wrap" id="price">
   <div class="top">
-    <h1><span id="day">오늘의</span> <br>휴대폰 시세</h1>
     <div class="fam" id="fam" role="group" aria-label="기종 종류"></div>
   </div>
   <div role="table" aria-label="통신사별 휴대폰 시세, 단위 만원">
@@ -122,33 +172,33 @@ footer{margin-top:90px;padding-top:20px;border-top:1px solid #16181a55;display:f
 </section>
 
 <section class="terms" id="terms"><div class="wrap">
-  <h2>이 가격에 들어가는 조건</h2>
+  <h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2z"/></svg>이 가격에 들어가는 조건</h2>
   <p>아래 요금제와 부가서비스에 가입하는 기준입니다.</p>
   <div class="cond">
     <div><h3>SKT</h3><div class="plan" data-plan="0"></div><div class="fee" data-fee="0"></div><ul>
       <li><b>T올케어+6 보험</b><span>상품별 금액 상이, 당월 유지, 미가입시 -1만원</span></li>
-      <li><b>마이스마트콜3</b><span>월 3,500원, M+2 유지, 미가입시 -1만원</span></li></ul></div>
+      <li><b>마이스마트콜3</b><span>월 3,500원, M+2 유지, 미가입시 -1만원</span></li></ul><div class="code" aria-hidden="true"></div></div>
     <div><h3>KT</h3><div class="plan" data-plan="1"></div><div class="fee" data-fee="1"></div><ul>
       <li><b>필수팩L</b><span>월 9,900원, M+3 유지</span></li>
-      <li><b>365 폰케어</b><span>상품별 금액 상이</span></li></ul></div>
+      <li><b>365 폰케어</b><span>상품별 금액 상이</span></li></ul><div class="code" aria-hidden="true"></div></div>
     <div><h3>LG U+</h3><div class="plan" data-plan="2"></div><div class="fee" data-fee="2"></div><ul>
       <li><b>V컬러링 음악감상+벨링콘텐츠</b><span>월 15,400원, M+3 유지</span></li>
       <li><b>교보문고SAM + 구글원 팩</b><span>월 16,500원, 100일 유지</span></li>
-      <li><b>폰 교체패스</b><span>기종별 금액 상이, 100일 유지</span></li></ul></div>
+      <li><b>폰 교체패스</b><span>기종별 금액 상이, 100일 유지</span></li></ul><div class="code" aria-hidden="true"></div></div>
   </div>
 </div></section>
 
-<section class="official"><div class="wrap"><h2>통신사 공식 홈페이지에서 확인하기</h2><div class="links"><div><h3>SKT</h3><ul><li><a href="https://www.tworld.co.kr/web/product/plan/list" target="_blank" rel="noopener">요금제</a></li><li><a href="https://www.tworld.co.kr/web/product/addon/list?idxCtgCd=F01200" target="_blank" rel="noopener">부가서비스</a></li><li><a href="https://www.tworld.co.kr/web/product/wire/internet" target="_blank" rel="noopener">유선</a></li><li><a href="https://www.tworld.co.kr/poc/html/product/TS3.3.3T.html" target="_blank" rel="noopener">제휴카드</a></li><li><a href="https://shop.tworld.co.kr/notice" target="_blank" rel="noopener">공통지원금</a></li><li><a href="https://shop.tworld.co.kr/notice" target="_blank" rel="noopener">선택약정</a></li></ul></div><div><h3>KT</h3><ul><li><a href="https://product.kt.com/wDic/index.do?CateCode=6002" target="_blank" rel="noopener">요금제</a></li><li><a href="https://product.kt.com/wDic/index.do?CateCode=6003" target="_blank" rel="noopener">부가서비스</a></li><li><a href="https://product.kt.com/wDic/index.do?CateCode=6005" target="_blank" rel="noopener">유선</a></li><li><a href="https://product.kt.com/benefit/membership/web/card.html" target="_blank" rel="noopener">제휴카드</a></li><li><a href="https://shop.kt.com/smart/supportAmtList.do?channel=VS" target="_blank" rel="noopener">공통지원금</a></li><li><a href="https://shop.kt.com/smart/feeDiscountList.do?channel=VS" target="_blank" rel="noopener">선택약정</a></li></ul></div><div><h3>LG U+</h3><ul><li><a href="https://www.lguplus.com/mobile/plan/mplan/5g-all" target="_blank" rel="noopener">요금제</a></li><li><a href="https://www.lguplus.com/mobile/plan/addon/addon-all" target="_blank" rel="noopener">부가서비스</a></li><li><a href="https://www.lguplus.com/internet/plan?tab=IN&amp;subtab=all" target="_blank" rel="noopener">유선</a></li><li><a href="https://www.lguplus.com/benefit-affiliate/card-discount" target="_blank" rel="noopener">제휴카드</a></li><li><a href="https://www.lguplus.com/mobile/financing-model" target="_blank" rel="noopener">공통지원금</a></li><li><a href="https://www.lguplus.com/mobile/financing-model" target="_blank" rel="noopener">선택약정</a></li></ul></div></div></div></section>
+<section class="official"><div class="wrap"><h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg>통신사 공식 홈페이지에서 확인하기</h2><div class="links"><div><h3>SKT</h3><ul><li><a href="https://www.tworld.co.kr/web/product/plan/list" target="_blank" rel="noopener">요금제<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.tworld.co.kr/web/product/addon/list?idxCtgCd=F01200" target="_blank" rel="noopener">부가서비스<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.tworld.co.kr/web/product/wire/internet" target="_blank" rel="noopener">유선<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.tworld.co.kr/poc/html/product/TS3.3.3T.html" target="_blank" rel="noopener">제휴카드<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://shop.tworld.co.kr/notice" target="_blank" rel="noopener">공통지원금<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://shop.tworld.co.kr/notice" target="_blank" rel="noopener">선택약정<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li></ul></div><div><h3>KT</h3><ul><li><a href="https://product.kt.com/wDic/index.do?CateCode=6002" target="_blank" rel="noopener">요금제<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://product.kt.com/wDic/index.do?CateCode=6003" target="_blank" rel="noopener">부가서비스<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://product.kt.com/wDic/index.do?CateCode=6005" target="_blank" rel="noopener">유선<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://product.kt.com/benefit/membership/web/card.html" target="_blank" rel="noopener">제휴카드<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://shop.kt.com/smart/supportAmtList.do?channel=VS" target="_blank" rel="noopener">공통지원금<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://shop.kt.com/smart/feeDiscountList.do?channel=VS" target="_blank" rel="noopener">선택약정<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li></ul></div><div><h3>LG U+</h3><ul><li><a href="https://www.lguplus.com/mobile/plan/mplan/5g-all" target="_blank" rel="noopener">요금제<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.lguplus.com/mobile/plan/addon/addon-all" target="_blank" rel="noopener">부가서비스<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.lguplus.com/internet/plan?tab=IN&amp;subtab=all" target="_blank" rel="noopener">유선<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.lguplus.com/benefit-affiliate/card-discount" target="_blank" rel="noopener">제휴카드<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.lguplus.com/mobile/financing-model" target="_blank" rel="noopener">공통지원금<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li><li><a href="https://www.lguplus.com/mobile/financing-model" target="_blank" rel="noopener">선택약정<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></li></ul></div></div></div></section>
 
 <section class="last"><div class="wrap">
-  <div class="g"><div><h2>번호를 남기시면<br>저희가 전화드립니다</h2><p>카드 발급 강요도, 폰 반납 조건도 없습니다. 매장에 오지 않아도 온라인 접수로 개통할 수 있습니다.</p></div><button type="button" class="cta" data-consult>상담신청 남기기</button></div>
+  <div class="g"><div><h2><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>번호를 남기시면<br>저희가 전화드립니다</span></h2><p>카드 발급 강요도, 폰 반납 조건도 없습니다. 매장에 오지 않아도 온라인 접수로 개통할 수 있습니다.</p></div><button type="button" class="cta" data-consult>상담신청 남기기</button></div>
   <footer><span>아이즈컴퍼니 EYES COMPANY</span><span>© 2026 EYES COMPANY. All rights reserved.</span></footer>
 </div></section>
 </main>
 
 <dialog class="consult" id="consult" aria-labelledby="consultTitle">
   <div class="consult-head">
-    <h2 id="consultTitle">상담신청</h2>
+    <h2 id="consultTitle"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>상담신청</h2>
     <button type="button" class="consult-close" aria-label="닫기">✕</button>
   </div>
 
@@ -198,6 +248,74 @@ footer{margin-top:90px;padding-top:20px;border-top:1px solid #16181a55;display:f
   </div>
 </dialog>
 
+<script>
+// 효과음: 파일 없이 바로 만든다. 브라우저 규칙상 방문자가 화면을 한 번 누른 뒤부터 난다.
+(() => {
+  const btn = document.getElementById('snd'); let ctx, bus, noise, on = false, last = 0, off = false;
+  try { off = localStorage.getItem('izc-sound') === 'off'; } catch {}
+  const set = v => { on = v; btn.setAttribute('aria-pressed', v); };
+  function start() {
+    if (!ctx) {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
+      ctx = new A(); bus = ctx.createGain(); bus.gain.value = .5; const lim = ctx.createDynamicsCompressor(); bus.connect(lim).connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate * .05, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    ctx.resume(); return true;
+  }
+  function click(t, v) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.playbackRate.value = .7 + Math.random() * .6;
+    f.type = 'bandpass'; f.frequency.value = 1500 + Math.random() * 2300; f.Q.value = 1.1; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + .022 + Math.random() * .014);
+    s.connect(f).connect(g).connect(bus); s.start(t); s.stop(t + .05);
+  }
+  window.IZCsound = n => { if (!on || ctx.state !== 'running') return; const t = ctx.currentTime; if (t - last < .012) return; last = t; for (let i = 0, k = Math.min(3, Math.ceil(n / 3)); i < k; i++) click(t + Math.random() * .016, .22 + Math.random() * .2); };
+  window.IZCchime = () => { if (!on) return; [659.3, 523.3, 784].forEach((h, i) => { const t = ctx.currentTime + i * .3, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = h; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.1); o.connect(g).connect(bus); o.start(t); o.stop(t + 1.2); }); };
+  btn.addEventListener('click', e => { e.stopPropagation(); const v = !on; if (v && !start()) return; set(v); try { localStorage.setItem('izc-sound', v ? 'on' : 'off'); } catch {} if (v) IZCchime(); });
+  const first = () => { removeEventListener('click', first); removeEventListener('keydown', first); if (!on && !off && start()) set(true); };
+  addEventListener('click', first); addEventListener('keydown', first);
+})();
+
+// 배경: 터미널 창 밖의 밤 활주로
+(() => {
+  const c = document.getElementById('sky'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W, H, S, base, blue, edge, hz, vx, rnd;
+  const rand = s => () => (s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), ((s ^ s >>> 14) >>> 0) / 4294967296);
+  const dot = (g, a, b, r, col, glow = 5) => { const q = g.createRadialGradient(a, b, 0, a, b, r * glow); q.addColorStop(0, col); q.addColorStop(.16, col.replace(/[\d.]+\)$/, m => parseFloat(m) * .55 + ')')); q.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); g.fillStyle = q; g.fillRect(a - r * glow, b - r * glow, r * glow * 2, r * glow * 2); };
+  const body = new Path2D('M0 0C4-5 12-7.5 22-7.5L76-7.5L90-24L98-24L93-6C90 1 80 3.5 68 3.5L14 3.5C6 3.5 2 2.5 0 0Z'), wing = new Path2D('M38 0L63 13L71 13L57-1ZM85-6L97-9L101-9L93-4Z');
+  function build() {
+    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; S = Math.max(.62, Math.min(1.25, W / 1300)); hz = H * .69; vx = W * .6; rnd = rand(29);
+    base = document.createElement('canvas'); base.width = c.width; base.height = c.height; const g = base.getContext('2d'); g.scale(d, d);
+    let q = g.createLinearGradient(0, 0, 0, hz); q.addColorStop(0, '#060a17'); q.addColorStop(.55, '#101d3e'); q.addColorStop(.86, '#34406b'); q.addColorStop(1, '#8a6358'); g.fillStyle = q; g.fillRect(0, 0, W, hz);
+    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(220,230,255,${rnd() * .5})`; g.fillRect(rnd() * W, rnd() * hz * .6, 1.2, 1.2); }
+    q = g.createLinearGradient(0, hz, 0, H); q.addColorStop(0, '#1d2130'); q.addColorStop(.3, '#10131c'); q.addColorStop(1, '#07090d'); g.fillStyle = q; g.fillRect(0, hz, W, H);
+    g.fillStyle = '#0c1020'; g.beginPath(); g.moveTo(0, hz); for (let a = 0; a <= W; a += 26 * S) g.lineTo(a, hz - (5 + rnd() * 9 + Math.sin(a / 210) * 5) * S); g.lineTo(W, hz); g.fill();
+    // 먼 터미널과 관제탑
+    const tx = W * .07, tw = W * .3; g.fillStyle = '#0a0e1a'; g.beginPath(); g.moveTo(tx, hz); g.lineTo(tx, hz - 26 * S); g.quadraticCurveTo(tx + tw / 2, hz - 54 * S, tx + tw, hz - 24 * S); g.lineTo(tx + tw, hz); g.fill();
+    for (let a = tx + 7; a < tx + tw - 7; a += 7 * S) { g.fillStyle = `rgba(255,214,140,${.45 + rnd() * .5})`; g.fillRect(a, hz - 17 * S, 4.6 * S, 9 * S); }
+    const kx = W * .43, kh = 128 * S; g.fillStyle = '#0a0e1a'; g.fillRect(kx - 5 * S, hz - kh, 10 * S, kh); g.beginPath(); g.moveTo(kx - 9 * S, hz - kh); g.lineTo(kx - 19 * S, hz - kh - 20 * S); g.lineTo(kx + 19 * S, hz - kh - 20 * S); g.lineTo(kx + 9 * S, hz - kh); g.fill(); g.fillStyle = '#ffe1a0'; g.fillRect(kx - 16 * S, hz - kh - 17 * S, 32 * S, 8 * S); g.fillStyle = '#0a0e1a'; g.fillRect(kx - 20 * S, hz - kh - 25 * S, 40 * S, 6 * S); base.k = [kx, hz - kh - 31 * S];
+    for (let i = 0; i < W / 6; i++) { const w = rnd(); dot(g, rnd() * W, hz - rnd() * 8 * S, .7 + rnd() * .8, w < .6 ? 'rgba(255,196,110,.8)' : w < .85 ? 'rgba(255,240,215,.8)' : 'rgba(255,110,80,.8)', 4); }
+    // 활주로
+    const bl = W * .2, br = W * 1.12, bb = H + 40; g.fillStyle = '#0c0e14'; g.beginPath(); g.moveTo(vx - 5, hz); g.lineTo(vx + 5, hz); g.lineTo(br, bb); g.lineTo(bl, bb); g.fill();
+    const P = (u, z) => { const k = 1 / z; return [vx + (bl + (br - bl) * u - vx) * k, hz + (bb - hz) * k, k]; }; edge = []; blue = [];
+    for (let z = 1; z < 30; z *= 1.115) for (const u of [0, 1]) { const [a, b, k] = P(u, z), m = Math.max(.7, 3.6 * k * S); q = g.createLinearGradient(0, b, 0, b + 60 * k * S); q.addColorStop(0, `rgba(255,236,190,${.13 * k})`); q.addColorStop(1, 'rgba(255,236,190,0)'); g.fillStyle = q; g.fillRect(a - m * 2.2, b, m * 4.4, 60 * k * S); dot(g, a, b, m, 'rgba(255,240,205,1)', 6); }
+    for (let z = 1; z < 22; z *= 1.16) { const [a, b, k] = P(.5, z); edge.push([a, b, Math.max(.7, 3 * k * S)]); g.fillStyle = `rgba(235,235,225,${.16 * k + .05})`; const [a2, b2, k2] = P(.5, z * 1.07); g.beginPath(); g.moveTo(a - 7 * k, b); g.lineTo(a + 7 * k, b); g.lineTo(a2 + 7 * k2, b2); g.lineTo(a2 - 7 * k2, b2); g.fill(); }
+    for (let i = 0; i < 26; i++) { const k = i / 25, a = W * (-.04 + .42 * k), b = hz + (H - hz) * (.62 * (1 - k) ** 1.7 + .07); dot(g, a, b, (2.7 - 1.7 * k) * S, 'rgba(70,130,255,1)', 6); }
+    // 창틀과 유리 반사
+    const n = W < 700 ? 2 : 4; for (let i = 0; i <= n; i++) { const a = W * i / n, w = 15 * S; q = g.createLinearGradient(a - w, 0, a + w, 0); q.addColorStop(0, '#07080a'); q.addColorStop(.45, '#262b31'); q.addColorStop(.55, '#0c0e10'); q.addColorStop(1, '#07080a'); g.fillStyle = q; g.fillRect(a - w / 2, 0, w, H); }
+    g.fillStyle = 'rgba(200,220,255,.022)'; g.beginPath(); g.moveTo(W * .1, 0); g.lineTo(W * .3, 0); g.lineTo(0, H * .8); g.lineTo(0, H * .3); g.fill(); g.beginPath(); g.moveTo(W * .75, 0); g.lineTo(W * .84, 0); g.lineTo(W * .5, H); g.lineTo(W * .41, H); g.fill();
+    paint(still ? 9000 : performance.now());
+  }
+  function paint(ms) {
+    const d = c.width / W, t = ms / 1000; x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(base, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
+    const run = (t * 16) % (edge.length + 14); edge.forEach(([a, b, r], i) => { const f = Math.max(0, 1 - Math.abs(run - i) / 2); if (f) dot(x, a, b, r * (1 + f * .5), `rgba(255,255,255,${f})`, 7); });
+    if (t % 1.6 < .8) dot(x, base.k[0], base.k[1], 2.4 * S, 'rgba(255,60,45,1)', 7);
+    const p = (t % 17) / 11; if (p < 1) { const a = W * (-.12 + 1.3 * p), b = hz - 16 * S - Math.max(0, p - .42) ** 1.5 * H * .36, r = -Math.min(.2, Math.max(0, p - .38) * .9), z = 1.35 * S;   // 이륙하는 비행기
+      x.save(); x.translate(a, b); x.rotate(r); x.scale(-z, z); x.fillStyle = '#05070d'; x.fill(body); x.fill(wing); x.strokeStyle = 'rgba(190,205,240,.35)'; x.lineWidth = .8; x.stroke(body); x.fillStyle = '#ffe2a6'; for (let i = 16; i < 76; i += 4) x.fillRect(i, -4.4, 1.9, 2); x.restore();
+      dot(x, a, b, 2 * S, 'rgba(255,250,230,.95)', 9); if (t % 1 < .09 || (t % 1 > .18 && t % 1 < .26)) dot(x, a - 95 * z * Math.cos(r), b - 24 * z - 95 * z * Math.sin(r), 3 * S, 'rgba(255,255,255,1)', 10); if (t % 1.2 < .6) dot(x, a - 52 * z, b + 6 * z - 52 * z * Math.sin(r), 1.8 * S, 'rgba(255,50,40,1)', 7); }
+  }
+  let prev = 0; const loop = ms => { requestAnimationFrame(loop); if (document.hidden || window.IZCauto === false || ms - prev < 32) return; prev = ms; paint(ms); };
+  build(); let h; addEventListener('resize', () => { if (innerWidth === W && Math.abs(innerHeight - H) < 120) return; clearTimeout(h); h = setTimeout(build, 120); }); if (!still) requestAnimationFrame(loop);
+})();
+</script>
 <script src="prices.js"></script>
 <script>
 (() => {
@@ -212,25 +330,70 @@ footer{margin-top:90px;padding-top:20px;border-top:1px solid #16181a55;display:f
   $$('[data-plan]').forEach(e => e.textContent = D.plans[e.dataset.plan][0]); $$('[data-fee]').forEach(e => e.textContent = '월 ' + D.plans[e.dataset.fee][1]);
 
   const cell = (m, t, j) => { const p = m.v[t], x = p[j], low = Math.min(...p.filter(y => y !== null)); return x === null ? ['문의', 'v n'] : [String(x), x === low ? 'v b' : 'v']; };
-  function flip() {
-    $$('#rows .v').forEach(e => {
-      const [text, cls] = cell(M[e.dataset.i], +e.dataset.t, +e.dataset.j), set = () => { e.textContent = text; e.className = cls; }, r = e.getBoundingClientRect();
-      clearTimeout(e.h);
-      if (calm || r.top > innerHeight || r.bottom < 0) return set();
-      const wait = Math.max(0, r.top - 150) * .9 + (e.dataset.j * 2 + +e.dataset.t) * 40;
-      e.classList.remove('flip'); void e.offsetWidth; e.style.animationDelay = wait + 'ms'; e.classList.add('flip');
-      e.h = setTimeout(() => { set(); e.classList.add('flip'); e.h = setTimeout(() => e.classList.remove('flip'), 260); }, wait + 210);
+  // 플랩 엔진: 칸마다 가짜 글자를 몇 장 넘긴 뒤 진짜 값에서 멈춘다
+  const Q = new Map(); let raf = 0;
+  const kor = /[가-힣]/;
+  function spin(e, end, cls, pool, wait, steps, ms) {
+    if (calm || document.hidden) { Q.delete(e); e.textContent = end; e.className = cls; return; }
+    Q.set(e, { end, cls, pool, at: performance.now() + wait, steps, ms, n: -1 }); raf ||= requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    let clicks = 0;
+    Q.forEach((q, e) => {
+      const n = Math.floor((now - q.at) / q.ms); if (n < 0 || n === q.n) return;
+      q.n = n; clicks++;
+      const last = n >= q.steps, x = last ? q.end : q.pool[Math.random() * q.pool.length | 0];
+      e.textContent = x; e.className = last ? q.cls : e.classList.contains('f') ? 'f' + (kor.test(x) ? ' k' : '') : 'v';
+      e.animate([{ transform: 'rotateX(-78deg)', filter: 'brightness(.45)' }, { transform: 'none', filter: 'none' }], { duration: q.ms * .9, easing: 'ease-out' });
+      if (last) Q.delete(e);
+    });
+    if (clicks) window.IZCsound?.(clicks);
+    raf = Q.size ? requestAnimationFrame(tick) : 0;
+  }
+  function flip(all) {
+    let k = 0;
+    $$('#rows .row').forEach(row => {
+      const b = row.getBoundingClientRect(), seen = b.top < innerHeight && b.bottom > 0, base = seen ? k++ * 55 : 0;
+      row.querySelectorAll('.v').forEach((e, c) => {
+        const [text, cls] = cell(M[e.dataset.i], +e.dataset.t, +e.dataset.j);
+        if (!seen) { Q.delete(e); e.textContent = text; e.className = cls; } else spin(e, text, cls, NUM, base + c * 35, 5 + (Math.random() * 4 | 0), 70);
+      });
     });
   }
+  const NUM = M.flatMap(m => m.v.flat()).filter(x => x > 9).map(String);
+
+  // 맨 위 안내판: 기종을 하나씩 돌아가며 보여준다
+  const split = n => n.match(/^(.*) (\d+G)$/)?.slice(1) || [n, ''];
+  const width = { fN: Math.max(...M.map(m => split(m.n)[0].length)), fG: 4, fC: 5, fT: 4, fP: 3 };
+  const pools = { fN: [...new Set(M.map(m => split(m.n)[0]).join('').replace(/ /g, ''))], fG: [...'0123456789G'], fC: [...'SKTLGU+'], fT: [...'번호이동기변경'], fP: [...'0123456789'] };
+  Object.entries(width).forEach(([id, n]) => { $('#' + id).innerHTML = '<span class="f"></span>'.repeat(n) + (id === 'fP' ? '<b>만원</b>' : ''); });
+  const deck = M.flatMap(m => [0, 1].map(t => { const p = m.v[t], x = Math.min(...p.filter(y => y !== null)); return { m, t, x, j: p.indexOf(x) }; })).filter(d => Number.isFinite(d.x));
+  let at = Math.max(0, deck.findIndex(d => d.m.n === '아이폰17 256G'));
+  function show() {
+    const d = deck[at], [n, g] = split(d.m.n), val = { fN: n, fG: g, fC: CARRIERS[d.j], fT: TYPES[d.t], fP: String(d.x).padStart(3) };
+    let c = 0;
+    Object.entries(val).forEach(([id, v]) => [...$('#' + id).querySelectorAll('.f')].forEach((e, i) => { const x = (v[i] || '').trim(); spin(e, x, 'f' + (kor.test(x) ? ' k' : ''), pools[id], c++ * 28, 6 + (Math.random() * 7 | 0), 62); }));
+    const b = $('#live'); b.dataset.model = `${d.m.n} ${CARRIERS[d.j]} ${TYPES[d.t]}`; b.setAttribute('aria-label', `${b.dataset.model} ${d.x}만원, 상담신청`);
+  }
+  const clock = () => { $('#clock').textContent = new Date().toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); };
+  clock(); setInterval(clock, 5000);
+
+  let auto = !calm; const mov = $('#mov'), dlg = $('#consult');
+  const label = () => mov.setAttribute('aria-pressed', auto); label();
+  mov.onclick = () => { auto = !auto; window.IZCauto = auto; label(); }; window.IZCauto = auto;
+  const seen = e => { const b = e.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight; };
+  const run = () => auto && !document.hidden && !dlg.open;
+  setInterval(() => { if (run() && seen($('#live'))) { at = (at + 1) % deck.length; show(); } }, 6000);   // 안내판은 6초마다
+  setInterval(() => { if (run() && seen($('#rows'))) flip(); }, 20000);   // 시세표는 20초마다
   function draw() {
     $('#rows').innerHTML = G.filter(g => fam === ALL || g === fam).map((g, k) => (k ? `<h3 class="gt">${g}</h3>` : '') + M.map((m, i) => m.g !== g ? '' :
-      `<div class="row" role="row"><span class="m" role="rowheader"><button type="button" data-consult data-model="${m.n}">${m.n}</button></span>${CARRIERS.map((c, j) => `<div class="pair" role="presentation">${TYPES.map((k, t) => { const [x, cls] = cell(m, t, j); return `<span class="${cls}" role="cell" data-i="${i}" data-t="${t}" data-j="${j}" data-consult data-model="${m.n} ${c} ${k}">${x}</span>`; }).join('')}</div>`).join('')}</div>`).join('')).join('');
+      `<div class="row" role="row"><span class="m" role="rowheader"><button type="button" data-consult data-model="${m.n}">${m.n}</button></span>${CARRIERS.map((c, j) => `<div class="pair" role="presentation">${TYPES.map((k, t) => { const [x, cls] = cell(m, t, j); return `<span class="${cls}" role="cell" aria-label="${x === '문의' ? x : x + '만원'}" data-i="${i}" data-t="${t}" data-j="${j}" data-consult data-model="${m.n} ${c} ${k}">${x}</span>`; }).join('')}</div>`).join('')}</div>`).join('')).join('');
     flip();
   }
   const press = (l, i) => l.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   $('#fam').innerHTML = [ALL, ...G].map((g, i) => `<button type="button" aria-pressed="${!i}">${g}</button>`).join('');
   $$('#fam button').forEach((b, i, l) => b.onclick = () => { fam = b.textContent; press(l, i); draw(); });
-  draw();
+  draw(); show();
 })();
 
 (() => {
@@ -243,7 +406,7 @@ footer{margin-top:90px;padding-top:20px;border-top:1px solid #16181a55;display:f
     const b = e.target.closest('[data-consult]'); if (!b) return;
     form.hidden = false; done.hidden = true; error.textContent = '';
     if (b.dataset.model) f.model.value = b.dataset.model;   // 시세판에서 누른 기종과 조건을 미리 적어둔다
-    box.showModal(); box.scrollTop = 0;
+    box.showModal(); box.scrollTop = 0; window.IZCchime?.();
   });
   box.querySelector('.consult-close').addEventListener('click', () => box.close());
   done.querySelector('button').addEventListener('click', () => box.close());
