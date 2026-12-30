@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .block{height:26px;background:var(--yel) radial-gradient(circle,#d9a800 32%,#0000 36%) 0 0/13px 13px;border-top:3px solid #7d8a87}
 /* 시세: 기종이 역, 통신사가 호선 */
 .fares{padding:36px 0 60px}h2{font-size:clamp(27px,3.4vw,38px);font-weight:900;letter-spacing:-.035em;line-height:1.2}
-.lead{margin:8px 0 20px;color:var(--soft);font-size:17px}.lead mark{background:var(--yel);padding:1px 7px;border-radius:5px;font-weight:800;color:var(--ink)}
+.lead{margin:8px 0 20px;color:var(--soft);font-size:17px}
 .fam{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.fam button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700}.fam button:hover{border-color:var(--green)}.fam button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .map{--cap:76px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px 12px}
 .head,.st{display:grid;grid-template-columns:280px minmax(0,1fr)}.head{position:sticky;top:65px;z-index:3;background:#fff;margin:0 -18px;padding:14px 18px 8px;border-radius:14px 14px 0 0;border-bottom:3px solid var(--ink);align-items:end;font-weight:700}
@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .st::before,.sec::before{content:'';position:absolute;left:11px;top:-1px;bottom:0;width:10px;background:var(--green)}.st::after{content:'';position:absolute;left:3px;top:20px;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--green)}
 .nm{padding-left:44px;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:42px}
 .cap{font-weight:700;color:var(--soft);font-size:16px}.g+.g{margin-top:6px}
-.p{height:42px;border-radius:7px;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) 7%,#fff);transition:box-shadow .15s}.p:hover{box-shadow:inset 0 0 0 2px var(--c)}.p.low{background:var(--yel);font-weight:900}.p.ask{font-size:15px;font-weight:600;color:var(--soft)}
+.p{height:42px;border-radius:7px;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) 7%,#fff);transition:box-shadow .15s}.p:hover{box-shadow:inset 0 0 0 2px var(--c)}.p.ask{font-size:15px;font-weight:600;color:var(--soft)}
 .note{margin-top:16px;font-size:15px;color:var(--soft)}.off{margin-top:14px;padding:14px 18px;border-radius:10px;background:#fff;border-left:10px solid var(--c0);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}.off button{min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .way{background:var(--green);color:#fff;padding:56px 0}.way .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.way p{margin-top:10px;font-size:17px;color:#d6e4e1}
 .shop{background:#fff;color:var(--ink);border-radius:14px;padding:10px 24px 24px}.shop dl div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px}.shop dt{color:var(--soft);font-weight:600}.shop dd{font-weight:800}.shop .btn{width:100%;margin-top:20px;font-size:18px;min-height:54px}
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color
 </section>
 <section class="fares" id="price"><div class="wrap">
   <h2>기종별 방문 가격</h2>
-  <p class="lead">단위는 만원입니다. <mark>노란 칸</mark>은 같은 가입 유형에서 가장 낮은 가격입니다.</p>
+  <p class="lead">단위는 만원입니다.</p>
   <div class="fam" id="fam" role="group" aria-label="기종 종류"></div>
   <div class="map" id="map"></div>
   <div id="off"></div>
@@ -182,8 +182,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color
   const F = ['전체', ...new Set(S.map(s => s.f))]; let now = '전체';
   $('#map').style.setProperty('--n', on.length);
   const head = `<div class="head"><span>기종</span><div class="g"><span></span>${on.map(j => `<div data-c="${j}"><div class="ln">${C[j]}<small>${D.plans[j][0]}</small></div><div class="two"><span>번호이동</span><span>기기변경</span></div></div>`).join('')}</div></div>`;
-  const row = o => { const low = [0, 1].map(t => Math.min(...on.map(j => o.v[j * 2 + t]).filter(x => x !== null)));
-    return `<div class="g"><span class="cap">${o.cap}</span>${on.map(j => `<div class="two" data-c="${j}">${T.map((k, t) => { const x = o.v[j * 2 + t], y = x === null ? '문의' : x; return `<button type="button" class="p${x === null ? ' ask' : x === low[t] ? ' low' : ''}" data-consult data-model="${o.n} ${C[j]} ${k}" aria-label="${o.n} ${C[j]} ${k} ${x === null ? '문의' : x + '만원'}">${y}</button>`; }).join('')}</div>`).join('')}</div>`; };
+  const row = o => `<div class="g"><span class="cap">${o.cap}</span>${on.map(j => `<div class="two" data-c="${j}">${T.map((k, t) => { const x = o.v[j * 2 + t], y = x === null ? '문의' : x; return `<button type="button" class="p${x === null ? ' ask' : ''}" data-consult data-model="${o.n} ${C[j]} ${k}" aria-label="${o.n} ${C[j]} ${k} ${x === null ? '문의' : x + '만원'}">${y}</button>`; }).join('')}</div>`).join('')}</div>`;
   const draw = () => {
     $('#fam').innerHTML = F.map(f => `<button type="button" aria-pressed="${f === now}">${f}</button>`).join('');
     $('#map').innerHTML = head + F.slice(1).filter(f => now === '전체' || f === now).map(f => `<h3 class="sec">${f}</h3>` + S.filter(s => s.f === f).map(s => `<div class="st"><h4 class="nm">${s.n}</h4><div>${s.o.map(row).join('')}</div></div>`).join('')).join('');
